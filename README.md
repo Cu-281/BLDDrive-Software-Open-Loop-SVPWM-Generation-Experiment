@@ -126,18 +126,9 @@ ccr2 = ccrsum - ccr1                 // V2 作用时间
 │   ├── HW_config.c      # TIM1 / NVIC / GPIO 配置 + 三相桥矢量表
 │   ├── main.c           # 主流程 + ControlLoop
 │   └── stm32f10x_it.c   # 异常处理模板
-├── hardware/            # 外设驱动
-│   ├── Engine.c/.h      # ★ 核心：软件 SVPWM 状态机
-│   ├── motor.c/.h       # 直流电机 PWM 驱动 + 差速小车
-│   ├── pwm.c/.h         # TIM2 硬件 PWM
-│   ├── IC.c/.h          # TIM3 输入捕获（测频/占空比）
-│   ├── remote.c/.h      # 红外遥控解码
-│   ├── key.c/.h         # 按键扫描
-│   ├── led.c/.h         # LED 控制
-│   ├── OLED.c/.h        # 软件 I2C OLED 显示
-│   └── gpio_options.c   # GPIO 初始化封装
-└── Software_Algorithms/ # 控制算法
-    └── pid.c/.h         # 位置式 PID（带积分/输出限幅）
+└── hardware/            # 核心驱动
+    ├── Engine.c/.h      # ★ 软件 SVPWM 状态机
+    └── INT_Handlers.c   # TIM1 中断服务入口
 ```
 
 核心驱动在 `hardware/Engine.c`（软件 SVPWM 状态机）与 `user/HW_config.c`（硬件矢量表与定时器配置）。
@@ -148,9 +139,7 @@ ccr2 = ccrsum - ccr1                 // V2 作用时间
 
 1. `main.c` 与 `INT_Handlers.c` 中 `dir`/`step` 的 `extern` 声明类型不完全一致（`uint32_t` vs `int32_t`），建议统一。
 2. `Engine.c` 中 `frac == 0` 分支的 `BSRR_Mask V2 = ...` 为死代码（局部变量遮蔽外层，无实际作用），可删除。
-3. `remote.c` 使用了 `TIM1_IRQHandler`（非标准中断名），与电机共用一个 TIM1 时会冲突。
-4. `Delay_us` 会重写 SysTick 配置，可能干扰 `time_init()` 的 1ms 时基与 `ControlLoop` 节奏。
-5. `Software_Algorithms.h` 为空文件，PID 代码当前未在 `main` 中实际调用。
+3. `Delay_us` 会重写 SysTick 配置，可能干扰 `time_init()` 的 1ms 时基与 `ControlLoop` 节奏。
 
 ---
 
