@@ -1,0 +1,26 @@
+# Keil MDK 编译产物
+Objects/
+Listings/
+DebugConfig/
+
+# Keil / IDE 临时与配置文件
+*.uvguix.*
+*.uvoptx
+*.uvguix
+*.scvd
+*.dep
+*.bak
+*.lnp
+*.axf
+*.map
+*.htm
+*.iex
+*.crf
+*.d
+*.o
+*.lst
+*.i
+
+# 其他
+Thumbs.db
+Desktop.ini
