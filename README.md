@@ -100,7 +100,7 @@ ccr2 = ccrsum - ccr1                 // V2 作用时间
 
 > ⚠️ 以下数据为个人粗略实测，**未经严谨标定**，仅供参考。
 
-- **低速抖动**：极对数较少的电机，在极低速（每转数秒）时会有明显抖动（开环六步 + 无传感器 + 载波有限的固有现象）。
+- **低速抖动**：极对数较少的电机，在极低速（每转数秒）时会有明显抖动（开环六步 + 无传感器 + 载波有限的固有现象）。作者分析：抖动主要发生在相位边界换相时——由于软件死区的存在，合成磁场矢量会产生较大跳变；速度提起来后，死区带来的跳变已小于前后周期本身的磁场跳变，且转速快时跳变不再明显。
 - **最高转速受极对数影响**：极对数越多，最高转速越低。
   - **2 极对（4 极）电机**：约可达**数十转/秒**。
   - **4 极对（8 极）电机**：约**十转/秒出头**。
@@ -108,7 +108,7 @@ ccr2 = ccrsum - ccr1                 // V2 作用时间
 
 > ⚠️ The figures below are rough personal measurements, **not rigorously calibrated**.
 
-> - **Low-speed jitter**: motors with few pole pairs show visible jitter at very low speed (a few seconds per revolution) — an inherent trait of open-loop six-step + sensorless + limited carrier frequency.
+> - **Low-speed jitter**: motors with few pole pairs show visible jitter at very low speed (a few seconds per revolution) — an inherent trait of open-loop six-step + sensorless + limited carrier frequency. Author's analysis: the jitter occurs mainly at the phase-boundary commutation — due to the software dead-time, the synthesized field vector jumps noticeably; once speed rises, the dead-time jump becomes smaller than the field-vector jump between successive periods itself, and at higher speed the jump is no longer noticeable.
 > - **Top speed depends on pole pairs**: more pole pairs → lower top speed.
 >   - **2 pole-pair (4-pole) motor**: roughly **tens of revolutions per second**.
 >   - **4 pole-pair (8-pole) motor**: roughly **just over ten revolutions per second**.
